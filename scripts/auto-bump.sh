@@ -499,6 +499,7 @@ main() {
   bump_npm_formula "slidev" "Formula/slidev.rb" "@slidev/cli"
   bump_fuzmit
   bump_npm_formula "jira-cli" "Formula/jira-cli.rb" "jira-cl"
+  bump_npm_formula "oh-my-codex" "Formula/oh-my-codex.rb" "oh-my-codex"
   bump_toad
   bump_try
   bump_npm_formula "tmux-ide" "Formula/tmux-ide.rb" "tmux-ide"
