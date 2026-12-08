@@ -4,8 +4,8 @@ require "json"
 class TmuxIde < Formula
   desc "Turn any project into a tmux-powered terminal IDE with a simple ide.yml"
   homepage "https://github.com/wavyrai/tmux-ide"
-  url "https://registry.npmjs.org/tmux-ide/-/tmux-ide-2.9.30.tgz"
-  sha256 "dcad26fd8bb9b4af7ca5f04c45d3bc5165fa30eb342fa640bce6ec84560f2549"
+  url "https://registry.npmjs.org/tmux-ide/-/tmux-ide-2.9.31.tgz"
+  sha256 "dc7ef7073ee26424214721fea1a5eed543fe1a425873ebbc1a7914338b37befd"
   license "MIT"
   preserve_rpath
 
