@@ -21,6 +21,8 @@ jobs:
 
       - name: Build formula matrix
         id: detect
+        env:
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE_SHA="${{ github.event.pull_request.base.sha }}"
@@ -41,14 +43,25 @@ jobs:
               Formula/oh-my-codex.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"oh-my-codex","smoke_cmd":"omx --help"}') ;;
               Formula/open-slide.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"open-slide","smoke_cmd":"open-slide --help"}') ;;
               Formula/fuzmit.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"fuzmit","smoke_cmd":"fuzmit --help"}') ;;
+              Formula/jira-cli.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"jira-cli","smoke_cmd":"brew test jira-cli"}') ;;
               Formula/slidev.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"slidev","smoke_cmd":"slidev --help"}') ;;
               Formula/try.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"try","smoke_cmd":"try --help"}') ;;
               Formula/toad.rb) ENTRIES+=('{"os":"macos-latest","formula":"toad","smoke_cmd":"toad --help"}') ;;
               Formula/tmux-ide.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"tmux-ide","smoke_cmd":"tmux-ide --version"}') ;;
+              Formula/*.rb)
+                if [[ "$PR_HEAD_REF" == "auto-bump" ]]; then
+                  echo "::error::Missing smoke test for $file"
+                  exit 1
+                fi
+                ;;
             esac
           done <<<"${CHANGED_FILES}"
 
           if [ "${#ENTRIES[@]}" -eq 0 ]; then
+            if [[ "$PR_HEAD_REF" == "auto-bump" ]]; then
+              echo "::error::Formula bump has no smoke tests to run."
+              exit 1
+            fi
             echo 'matrix={"include":[]}' >> "${GITHUB_OUTPUT}"
             echo 'count=0' >> "${GITHUB_OUTPUT}"
             exit 0

@@ -5,12 +5,18 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
+
+concurrency:
+  group: auto-bump-formulas
+  cancel-in-progress: false
 
 jobs:
   bump:
-    # npm preflight checks for min-release-age compliance can extend runtime when multiple bumps are eligible.
-    timeout-minutes: 20
+    if: github.ref == 'refs/heads/main'
+    # Allow time for npm preflight checks and the PR's smoke tests.
+    timeout-minutes: 40
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -62,5 +68,32 @@ jobs:
           author: "David Dolph <1227896+o6uoq@users.noreply.github.com>"
           title: "🧹 Bump formulas"
           body-path: ${{ steps.autobump.outputs.pr_body_path }}
+          base: main
           branch: auto-bump
           delete-branch: true
+
+      - name: Merge after formula smoke tests pass
+        id: merge
+        if: steps.create_pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+          APP_LOGIN: ${{ steps.app_token.outputs.app-slug }}[bot]
+          PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+          PR_HEAD_SHA: ${{ steps.create_pr.outputs.pull-request-head-sha }}
+        run: bash scripts/merge-auto-bump.sh
+
+      - name: Notify about the bump outcome
+        if: ${{ !cancelled() && steps.merge.outputs.verified == 'true' }}
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+          MERGE_OUTCOME: ${{ steps.merge.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ "$MERGE_OUTCOME" == "success" ]]; then
+            message="@o6uoq Formula bump merged after the smoke tests passed."
+          else
+            message="@o6uoq Formula bump automation failed. See the [workflow run]($RUN_URL)."
+          fi
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$message"

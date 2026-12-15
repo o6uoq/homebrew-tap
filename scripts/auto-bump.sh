@@ -462,8 +462,6 @@ write_pr_body() {
     else
       printf '%s\n' "${BUMP_LINES[@]}"
     fi
-    echo
-    echo "@o6uoq"
   } > "${PR_BODY_PATH}"
 }
 
