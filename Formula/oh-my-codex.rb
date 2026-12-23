@@ -3,8 +3,8 @@ require "language/node"
 class OhMyCodex < Formula
   desc "Workflow and orchestration layer for OpenAI Codex CLI"
   homepage "https://github.com/Yeachan-Heo/oh-my-codex"
-  url "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.27.5.tgz"
-  sha256 "bb8d1e289f779bf38baeebcc93a696a8df75241941ca3803ba5fc1ea591946e1"
+  url "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.27.9.tgz"
+  sha256 "1beceaf27f94d4d8c8d132b60dee21ad12cfb6a72a4ba358a7ff6c8556fd9e11"
   license "MIT"
 
   # Tap-only until upstream provides a Homebrew formula.

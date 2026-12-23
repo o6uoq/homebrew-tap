@@ -1,25 +1,25 @@
 class AgentScan < Formula
   desc "Security scanner for agents, MCP servers, and skills"
   homepage "https://github.com/snyk/agent-scan"
-  version "0.7.4"
+  version "0.7.5"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/snyk/agent-scan/releases/download/v0.7.4/agent-scan-0.7.4-macos-x86_64"
-      sha256 "022c8a6f9669deec884d39ed287259af0bde5834886a995b0bb0386e61ec2725"
+      url "https://github.com/snyk/agent-scan/releases/download/v0.7.5/agent-scan-0.7.5-macos-x86_64"
+      sha256 "372fc93591fb5f07fe779637c776151175456ee013655cd8691f91761dfbd0d9"
     end
 
     if Hardware::CPU.arm?
-      url "https://github.com/snyk/agent-scan/releases/download/v0.7.4/agent-scan-0.7.4-macos-arm64"
-      sha256 "684a924248328657d879e627892f68de7612c5c2752941947aca97e02d090f09"
+      url "https://github.com/snyk/agent-scan/releases/download/v0.7.5/agent-scan-0.7.5-macos-arm64"
+      sha256 "131fa827459decf56037daa0b152a0b9bb39869c4749b5f095b16c1425973612"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/snyk/agent-scan/releases/download/v0.7.4/agent-scan-0.7.4-linux-x86_64"
-      sha256 "48928eadda397f1843b6258de6830e0950fea3c3d56f84dad797beba2b07e6e7"
+      url "https://github.com/snyk/agent-scan/releases/download/v0.7.5/agent-scan-0.7.5-linux-x86_64"
+      sha256 "23df557983be6cf74b2ecd3720f2f1caa9b47011f1985ed344402e35faf3d3d6"
     end
   end
 
