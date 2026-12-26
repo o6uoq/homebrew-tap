@@ -366,6 +366,34 @@ bump_fuzmit() {
   add_bump_line "fuzmit" "${current}" "${latest}"
 }
 
+bump_osewa() {
+  local formula_path="Formula/osewa.rb"
+  local release_json latest current tmp_dir asset_spec_path digest_path platform
+
+  release_json=$(gh api repos/rjyo/osewa/releases/latest)
+  latest=$(jq -r '.tag_name | ltrimstr("v")' <<<"${release_json}")
+  current=$(sed -nE 's#^  version "([0-9]+\.[0-9]+\.[0-9]+)"#\1#p' "${formula_path}")
+
+  if [ "${latest}" = "${current}" ]; then
+    return
+  fi
+
+  tmp_dir=$(make_tmp_dir)
+  asset_spec_path="${tmp_dir}/osewa-assets.txt"
+  digest_path="${tmp_dir}/osewa-digests.txt"
+  for platform in darwin-amd64 darwin-arm64 linux-amd64 linux-arm64; do
+    printf '%s|osewa-%s.gz|releases/download/v%s/osewa-%s.gz|osewa-|.gz\n' \
+      "${platform}" "${platform}" "${latest}" "${platform}" >> "${asset_spec_path}"
+  done
+
+  if ! write_multi_asset_digests "osewa" "${latest}" "${release_json}" "${asset_spec_path}" "${digest_path}"; then
+    return
+  fi
+
+  rewrite_multi_asset_formula "osewa" "${formula_path}" "${current}" "${latest}" "${digest_path}"
+  add_bump_line "osewa" "${current}" "${latest}"
+}
+
 bump_toad() {
   local formula_path="Formula/toad.rb"
   local pypi_json
@@ -498,6 +526,7 @@ main() {
   bump_fuzmit
   bump_npm_formula "jira-cli" "Formula/jira-cli.rb" "jira-cl"
   bump_npm_formula "oh-my-codex" "Formula/oh-my-codex.rb" "oh-my-codex"
+  bump_osewa
   bump_toad
   bump_try
   bump_npm_formula "tmux-ide" "Formula/tmux-ide.rb" "tmux-ide"

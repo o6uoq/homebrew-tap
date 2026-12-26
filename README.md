@@ -10,6 +10,7 @@ Tap for formulas not available in `homebrew/core` or an official upstream tap.
 - [jira-cli](https://github.com/foxythemes/jira-cli) - command-line client for Jira API
 - [oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) - workflow and orchestration layer for OpenAI Codex CLI
 - [open-slide](https://github.com/1weiho/open-slide) - agent-native slide workspace framework
+- [osewa](https://github.com/rjyo/osewa) - persistent remote terminals over QUIC and TLS WebSocket
 - [slidev](https://github.com/slidevjs/slidev) - presentation slides for developers
 - [tmux-ide](https://github.com/wavyrai/tmux-ide) - tmux-powered terminal IDE from `ide.yml`
 - [toad](https://github.com/batrachianai/toad) - unified AI interface in your terminal
@@ -26,6 +27,7 @@ brew install o6uoq/tap/fuzmit
 brew install o6uoq/tap/jira-cli
 brew install o6uoq/tap/oh-my-codex
 brew install o6uoq/tap/open-slide
+brew install o6uoq/tap/osewa
 brew install o6uoq/tap/slidev
 brew install o6uoq/tap/tmux-ide
 brew install o6uoq/tap/toad
