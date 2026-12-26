@@ -42,6 +42,10 @@ jobs:
               Formula/context-mode.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"context-mode","smoke_cmd":"context-mode --help"}') ;;
               Formula/oh-my-codex.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"oh-my-codex","smoke_cmd":"omx --help"}') ;;
               Formula/open-slide.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"open-slide","smoke_cmd":"open-slide --help"}') ;;
+              Formula/osewa.rb)
+                ENTRIES+=('{"os":"macos-latest","formula":"osewa","smoke_cmd":"brew test osewa"}')
+                ENTRIES+=('{"os":"ubuntu-latest","formula":"osewa","smoke_cmd":"brew test osewa"}')
+                ;;
               Formula/fuzmit.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"fuzmit","smoke_cmd":"fuzmit --help"}') ;;
               Formula/jira-cli.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"jira-cli","smoke_cmd":"brew test jira-cli"}') ;;
               Formula/slidev.rb) ENTRIES+=('{"os":"ubuntu-latest","formula":"slidev","smoke_cmd":"slidev --help"}') ;;
