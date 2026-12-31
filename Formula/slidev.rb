@@ -3,8 +3,8 @@ require "language/node"
 class Slidev < Formula
   desc "Presentation slides for developers"
   homepage "https://sli.dev"
-  url "https://registry.npmjs.org/@slidev/cli/-/cli-53.5.2.tgz"
-  sha256 "6de6711b13c4e5eb276f0c7b239919cfb640eed84d047ca4904ffafd6cae8b12"
+  url "https://registry.npmjs.org/@slidev/cli/-/cli-54.0.0.tgz"
+  sha256 "2534c20cef9f9095acfa20648ab992fa6d129def9bbaf7e3cc80bb9fe02785e4"
   license "MIT"
 
   # PR ref: https://github.com/slidevjs/slidev/pull/2437
