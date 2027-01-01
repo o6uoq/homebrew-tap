@@ -3,8 +3,8 @@ require "language/node"
 class ContextMode < Formula
   desc "MCP server for local context-window optimization"
   homepage "https://github.com/mksglu/context-mode"
-  url "https://registry.npmjs.org/context-mode/-/context-mode-2.2.25.tgz"
-  sha256 "74c2b99652be149b5262860871c2c4dfc498709cbca3e5faa4347883500e4573"
+  url "https://registry.npmjs.org/context-mode/-/context-mode-2.2.26.tgz"
+  sha256 "37caf37db80faa4a2f92d3ce33e0499bf2645b2878c7405c403969c44af4797d"
   license "Elastic-2.0"
 
   # Tap-only until upstream provides a Homebrew formula.
